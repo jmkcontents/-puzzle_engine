@@ -1,0 +1,32 @@
+{
+  "sub_stage_id": "sub1",
+  "stage_id": "sample",
+  "game_id": "jm_travel",
+  "puzzle_type": "find_character",
+  "difficulty": "easy",
+  "time_limit_seconds": null,
+  "images": {
+    "scene": "images/sample/sub1_findchar.webp"
+  },
+  "image_dimensions": {
+    "width": 784,
+    "height": 1168
+  },
+  "character": {
+    "name": "JM",
+    "region": {
+      "x": 392,
+      "y": 584,
+      "w": 55,
+      "h": 80
+    },
+    "hit_radius": 50
+  },
+  "decoys": [],
+  "zoom": {
+    "min_scale": 1.0,
+    "max_scale": 4.0,
+    "initial_scale": 1.0
+  },
+  "hints": []
+}

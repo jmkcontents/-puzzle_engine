@@ -1,5 +1,7 @@
 /// Puzzle screen - Main puzzle gameplay
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../../core/engine/puzzle_engine.dart';
 import '../../../core/engine/spot_difference_engine.dart';
 import '../../../core/engine/find_character_engine.dart';
@@ -44,32 +46,31 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
   }
 
   Future<_PuzzleData> _loadPuzzleData() async {
-    // TODO: Load actual puzzle data from assets
-    // For now, create dummy data
-    final dummyJson = {
-      'sub_stage_id': widget.subStageId,
-      'stage_id': widget.stageId,
-      'game_id': 'jm_travel',
-      'puzzle_type': 'find_character',
-      'difficulty': 'easy',
-      'time_limit_seconds': null,
-      'images': {'scene': 'images/${widget.stageId}/${widget.subStageId}_findchar.webp'},
-      'image_dimensions': {'width': 1536, 'height': 2048},
-      'character': {
-        'name': 'JM',
-        'region': {'x': 680, 'y': 920, 'w': 55, 'h': 80},
-        'hit_radius': 50,
-      },
-      'decoys': [],
-      'zoom': {'min_scale': 1.0, 'max_scale': 4.0, 'initial_scale': 1.0},
-      'hints': [],
-    };
+    // Load actual puzzle data from assets
+    final dataPath = 'assets/jm_travel/data/${widget.stageId}/${widget.subStageId}.json';
 
-    final data = FindCharacterData.fromJson(dummyJson);
+    final jsonString = await rootBundle.loadString(dataPath);
+    final json = jsonDecode(jsonString) as Map<String, dynamic>;
 
-    // Create engine
-    final engine = FindCharacterEngine();
-    engine.initialize(dummyJson);
+    // Parse to appropriate model
+    final puzzleData = await DataLoader.loadPuzzleData(dataPath);
+
+    // Create appropriate engine based on puzzle type
+    PuzzleEngine engine;
+    if (puzzleData is SpotDifferenceData) {
+      engine = SpotDifferenceEngine();
+      engine.initialize(json);
+    } else if (puzzleData is FindCharacterData) {
+      engine = FindCharacterEngine();
+      engine.initialize(json);
+    } else if (puzzleData is HiddenObjectData) {
+      engine = HiddenObjectEngine();
+      engine.initialize(json);
+    } else {
+      throw Exception('Unknown puzzle type');
+    }
+
+    final data = puzzleData;
 
     // Create timer service if time limit exists
     TimerService? timerService;
@@ -261,7 +262,7 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
               // Puzzle canvas
               Expanded(
                 child: PuzzleCanvasBuilder(
-                  imagePath: 'dummy_path', // TODO: Use actual image path
+                  imagePath: _getImagePath(puzzleData.puzzleData),
                   maxScale: 4.0,
                   onTap: _handleTouch,
                   loadingWidget: const Center(
@@ -322,6 +323,17 @@ class _PuzzleScreenState extends State<PuzzleScreen> {
         },
       ),
     );
+  }
+
+  String _getImagePath(dynamic puzzleData) {
+    if (puzzleData is SpotDifferenceData) {
+      return 'assets/jm_travel/${puzzleData.originalImagePath}';
+    } else if (puzzleData is FindCharacterData) {
+      return 'assets/jm_travel/${puzzleData.sceneImagePath}';
+    } else if (puzzleData is HiddenObjectData) {
+      return 'assets/jm_travel/${puzzleData.sceneImagePath}';
+    }
+    return '';
   }
 
   Widget _buildInfoItem({required IconData icon, required String label}) {

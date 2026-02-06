@@ -1,0 +1,21 @@
+{
+  "game_id": "jm_travel",
+  "game_name": "Find JM!",
+  "version": "1.0.0",
+  "character": {
+    "name": "JM",
+    "description": "Travel YouTuber"
+  },
+  "stages": [
+    {
+      "stage_id": "sample",
+      "stage_name": "Sample Stage",
+      "order": 1,
+      "unlock_type": "free",
+      "thumbnail": "ui/stage_thumbnails/sample.webp",
+      "intro_image": "ui/jm_intros/sample.webp",
+      "intro_text": "Let's try some sample puzzles!",
+      "sub_stages": ["sub1", "sub2"]
+    }
+  ]
+}

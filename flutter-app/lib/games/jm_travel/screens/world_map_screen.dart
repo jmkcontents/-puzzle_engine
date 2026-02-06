@@ -1,5 +1,7 @@
 /// World map screen - Stage selection
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../../core/models/game_config.dart';
 import '../../../core/models/player_progress.dart';
 import '../../../core/services/progress_service.dart';
@@ -7,6 +9,7 @@ import '../../../core/services/data_loader.dart';
 import '../theme/jm_theme.dart';
 import '../widgets/stage_node.dart';
 import 'collection_screen.dart';
+import 'stage_intro_screen.dart';
 
 class WorldMapScreen extends StatefulWidget {
   const WorldMapScreen({super.key});
@@ -25,60 +28,21 @@ class _WorldMapScreenState extends State<WorldMapScreen> {
   }
 
   Future<_WorldMapData> _loadData() async {
-    // TODO: Replace with actual game.json path
     const gameId = 'jm_travel';
 
-    // For now, create dummy data
-    // In real app, load from assets/jm_travel/game.json
-    final gameConfig = GameConfig(
-      gameId: gameId,
-      gameName: 'Find JM!',
-      version: '1.0.0',
-      character: CharacterInfo(
-        name: 'JM',
-        description: 'Travel YouTuber',
-      ),
-      stages: [
-        StageInfo(
-          stageId: 'japan',
-          stageName: 'Japan — Tokyo',
-          order: 1,
-          unlockType: UnlockType.free,
-          thumbnail: 'ui/stage_thumbnails/japan.webp',
-          introImage: 'ui/jm_intros/japan.webp',
-          introText: "Today we're in Tokyo! Can you find me in the crowd?",
-          subStages: ['sub1', 'sub2', 'sub3', 'sub4', 'sub5'],
-        ),
-        StageInfo(
-          stageId: 'thailand',
-          stageName: 'Thailand — Bangkok',
-          order: 2,
-          unlockType: UnlockType.adReward,
-          thumbnail: 'ui/stage_thumbnails/thailand.webp',
-          introImage: 'ui/jm_intros/thailand.webp',
-          introText: 'Sawasdee! Bangkok is amazing! Try to spot me!',
-          subStages: ['sub1', 'sub2', 'sub3', 'sub4', 'sub5'],
-        ),
-        StageInfo(
-          stageId: 'france',
-          stageName: 'France — Paris',
-          order: 3,
-          unlockType: UnlockType.prevClear,
-          thumbnail: 'ui/stage_thumbnails/france.webp',
-          introImage: 'ui/jm_intros/france.webp',
-          introText: 'Bonjour! Paris is beautiful! Find me!',
-          subStages: ['sub1', 'sub2', 'sub3', 'sub4', 'sub5'],
-        ),
-      ],
-    );
+    // Load game.json from assets
+    final jsonString = await rootBundle.loadString('assets/jm_travel/game.json');
+    final json = jsonDecode(jsonString);
+    final gameConfig = GameConfig.fromJson(json);
 
     final progress = await ProgressService.loadProgress(gameId);
 
     // Unlock first stage by default
-    if (!progress.isStageUnlocked('japan')) {
+    final firstStage = gameConfig.stagesInOrder.first;
+    if (!progress.isStageUnlocked(firstStage.stageId)) {
       await ProgressService.unlockStage(
         currentProgress: progress,
-        stageId: 'japan',
+        stageId: firstStage.stageId,
       );
     }
 
@@ -201,9 +165,12 @@ class _WorldMapScreenState extends State<WorldMapScreen> {
                         isUnlocked: isUnlocked,
                         onTap: isUnlocked
                             ? () async {
-                                // TODO: Navigate to stage intro or sub-stage selector
-                                // For now, just print
-                                debugPrint('Tapped stage: ${stage.stageId}');
+                                await Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                    builder: (context) => StageIntroScreen(stage: stage),
+                                  ),
+                                );
+                                _refreshData();
                               }
                             : () {
                                 _showUnlockDialog(context, stage, progress);

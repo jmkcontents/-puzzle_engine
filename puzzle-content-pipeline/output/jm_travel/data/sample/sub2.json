@@ -1,0 +1,84 @@
+{
+  "sub_stage_id": "sub2",
+  "stage_id": "sample",
+  "game_id": "jm_travel",
+  "puzzle_type": "spot_difference",
+  "difficulty": "normal",
+  "time_limit_seconds": 120,
+  "images": {
+    "original": "images/sample/sub2_spotdiff_original.webp",
+    "modified": "images/sample/sub2_spotdiff_modified.webp"
+  },
+  "image_dimensions": {
+    "width": 784,
+    "height": 1168
+  },
+  "answers": [
+    {
+      "id": 1,
+      "region": {
+        "x": 223,
+        "y": 411,
+        "w": 69,
+        "h": 65
+      },
+      "hit_radius": 44,
+      "type": "shift",
+      "description_ko": "차이점 1",
+      "description_en": "Object moved 1"
+    },
+    {
+      "id": 2,
+      "region": {
+        "x": 490,
+        "y": 577,
+        "w": 82,
+        "h": 58
+      },
+      "hit_radius": 51,
+      "type": "removed",
+      "description_ko": "차이점 2",
+      "description_en": "Object removed 2"
+    },
+    {
+      "id": 3,
+      "region": {
+        "x": 204,
+        "y": 254,
+        "w": 100,
+        "h": 90
+      },
+      "hit_radius": 60,
+      "type": "color_shift",
+      "description_ko": "차이점 3",
+      "description_en": "Color changed 3"
+    },
+    {
+      "id": 4,
+      "region": {
+        "x": 72,
+        "y": 399,
+        "w": 67,
+        "h": 93
+      },
+      "hit_radius": 56,
+      "type": "mirror",
+      "description_ko": "차이점 4",
+      "description_en": "Object mirrored 4"
+    },
+    {
+      "id": 5,
+      "region": {
+        "x": 447,
+        "y": 27,
+        "w": 68,
+        "h": 79
+      },
+      "hit_radius": 49,
+      "type": "mirror",
+      "description_ko": "차이점 5",
+      "description_en": "Object mirrored 5"
+    }
+  ],
+  "hints": []
+}
