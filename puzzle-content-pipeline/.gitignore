@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+env/
+.venv/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Pipeline output
+output/
+
+# Raw assets (large files)
+raw_assets/**/*.png
+raw_assets/**/*.jpg
+raw_assets/**/*.webp
+
+# Logs
+*.log
+
+# rembg model cache
+.u2net/
